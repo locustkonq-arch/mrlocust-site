@@ -1,0 +1,339 @@
+/* 1. Reset básico: remove margens padrão inconsistentes dos navegadores */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Variáveis CSS: nossa paleta oficial Mr.Locust em um só lugar */
+:root {
+  --bg: #0d1214;
+  --surface: #131c20;
+  --border: #1f3036;
+  --text: #eef5f3;
+  --muted: #8fa6a8;
+  --teal: #2b555a;
+  --sage: #7fa686;
+  --cyan: #38d9f5;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar nos links # */
+}
+
+body {
+  background-color: var(--bg);
+  /* Grade técnica sutil (estilo blueprint de engenharia) */
+  background-image:
+    linear-gradient(to right, rgba(56, 217, 245, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 217, 245, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* 3. Cabeçalho fixo no topo com Flexbox */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8%;
+  background-color: rgba(13, 18, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand small {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav .btn-nav {
+  color: var(--bg);
+  background-color: var(--cyan);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.site-nav .btn-nav:hover {
+  background-color: #6ce5fa;
+  color: var(--bg);
+}
+
+/* 4. Conteúdo principal e Seção Hero (Grid de 2 colunas) */
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+  min-height: 82vh;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-primary,
+.btn-secondary {
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--cyan);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background-color: #6ce5fa;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+.btn-secondary:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-mascot {
+  width: 100%;
+  max-width: 380px;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55));
+}
+
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+/* 5. Títulos de seção */
+section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-bottom: 12px;
+}
+
+section > p {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* 6. Diagnóstico Interativo */
+#ramos-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.ramo-btn {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.ramo-btn:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.ramo-btn.ativo {
+  background-color: var(--teal);
+  border-color: var(--cyan);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px var(--cyan);
+}
+
+#resultado-diagnostico {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cyan);
+  border-radius: 10px;
+  padding: 28px;
+  min-height: 180px;
+}
+
+.diag-placeholder {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.diag-tag {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.diag-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.diag-card h3 {
+  font-size: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--sage);
+  margin-bottom: 8px;
+}
+
+.diag-card p {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* 7. Cards de Pilares Técnicos */
+#pilares ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+#pilares li {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  color: var(--muted);
+  transition: border-color 0.2s;
+}
+
+#pilares li:hover {
+  border-color: var(--cyan);
+}
+
+#pilares li strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+/* 8. Responsividade para celulares e tablets */
+@media (max-width: 820px) {
+  .site-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-mascot {
+    max-width: 260px;
+  }
+}
