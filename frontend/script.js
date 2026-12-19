@@ -107,9 +107,11 @@ diagnosticos.forEach((item) => {
 
   ramosContainer.appendChild(botao);
 });
-// 5. Capturando o envio do formulário (pronto para conectar ao Back-end!)
-formContato.addEventListener('submit', (event) => {
-  event.preventDefault(); // impede o navegador de carregar a página
+// 5. Enviando o formulário de verdade para o Back-end (API REST com fetch)
+formContato.addEventListener('submit', async (event) => {
+  event.preventDefault(); // Impede o navegador de recarregar a página
+
+  const botaoSubmit = formContato.querySelector('button[type="submit"]');
 
   const dados = {
     nome: formContato.nome.value.trim(),
@@ -117,15 +119,45 @@ formContato.addEventListener('submit', (event) => {
     ramo: formContato.ramo.value,
     mensagem: formContato.mensagem.value.trim()
   };
-  if(!dados.nome || !dados.contato || !dados.ramo || !dados.mensagem) {
+
+  if (!dados.nome || !dados.contato || !dados.ramo || !dados.mensagem) {
     formFeedback.className = 'form-feedback erro';
-    formFeedback.textContent = '// Preencher todos os campos antes de enviar.';
+    formFeedback.textContent = '// Preencha todos os campos antes de enviar.';
     return;
   }
 
-  console.log('Pedido pronto parar enviar ao Beck-end:', dados);
+  try {
+    // Bloqueia o botão para evitar envios duplicados
+    botaoSubmit.disabled = true;
+    botaoSubmit.textContent = 'Enviando...';
+    formFeedback.className = 'form-feedback';
+    formFeedback.textContent = '// Conectando ao servidor Mr.Locust...';
 
-  formFeedback.className = 'form-feedback sucesso';
-  formFeedback.textContent = `// Recebido, ${dados.nome}! (simulação Front-end - próximo passo: salvar no Back-end!)`;
-  formContato.reset();
+    const resposta = await fetch('http://localhost:3000/api/contato', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(dados)
+    });
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok) {
+      formFeedback.className = 'form-feedback erro';
+      formFeedback.textContent = `// Erro: ${resultado.erro || 'Não foi possível enviar.'}`;
+      return;
+    }
+
+    formFeedback.className = 'form-feedback sucesso';
+    formFeedback.textContent = `// ${resultado.mensagem} (Protocolo: ${resultado.id.slice(0, 8)})`;
+    formContato.reset();
+  } catch (erro) {
+    console.error('Erro de conexão com a API:', erro);
+    formFeedback.className = 'form-feedback erro';
+    formFeedback.textContent = '// Servidor offline. Verifique se o Back-end está rodando.';
+  } finally {
+    botaoSubmit.disabled = false;
+    botaoSubmit.textContent = 'Solicitar proposta técnica';
+  }
 });
