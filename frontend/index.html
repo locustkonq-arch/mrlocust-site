@@ -2,19 +2,21 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr.Locust | Software Solutions </title>
-    <link rel="icon" type="image/png" href="assets/lg-frente.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr.Locust | Software Solutions </title>
+  <link rel="icon" type="image/png" href="assets/lg-frente.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-   <header class="site-header">
+  <header class="site-header">
     <a href="#inicio" class="brand">
       <img src="assets/lg-frente.png" alt="Mascote Mr.Locust" class="brand-logo">
       <span>Mr.Locust <small>// Software Solutions</small></span>
@@ -26,8 +28,8 @@
     </nav>
   </header>
 
-    <main>
-         <!-- Seção 1: Abertura (Hero) -->
+  <main>
+    <!-- Seção 1: Abertura (Hero) -->
     <section id="inicio" class="hero">
       <div class="hero-content">
         <p class="eyebrow">// ENGENHARIA WEB SOB MEDIDA</p>
@@ -46,38 +48,75 @@
         <img src="assets/mr_locust_stk.png" alt="Ilustração Mr.Locust programando" class="hero-mascot">
       </div>
     </section>
-        <!-- Seção 2 : Diagnóstico Interativo -->
-        <section id="diagnostico">
-            <h2>Descubra o que seu negócio está perdendo sem um site</h2>
-            <p>Escolha o seu segmento abaixo para ver o diagnóstico técnico:</p>
-            <div id="ramos-container">
-                <!-- Os botões interativos estarão aqui -->
-            </div>
-            <div id="resultado-diagnostico">
-                <!-- o resultado dinâmico aparecerá aqui -->
-            </div>
-        </section>
-        <!-- Seção 2: Pilares Técnicos -->
-        <section id="pilares">
-            <h2>Por que um site profissional muda o jogo</h2>
-            <ul>
-                <li><strong>Propriedade total:</strong> seu endereço, suas regras, sem depender de algoritmo.</li>
-                <li><strong>Encontrado no Google:</strong> clientes pesquisam pelo seu serviço todos os dias.</li>
-                <li><strong>Segurança real:</strong> conexão criptografada (HTTPS) e proteção de dados.</li>
-                <li><strong>Desempenho:</strong> carregamento rápido no celular e no computador.</li>
-            </ul>
-        </section>
+    <!-- Seção 2 : Diagnóstico Interativo -->
+    <section id="diagnostico">
+      <h2>Descubra o que seu negócio está perdendo sem um site</h2>
+      <p>Escolha o seu segmento abaixo para ver o diagnóstico técnico:</p>
+      <div id="ramos-container">
+        <!-- Os botões interativos estarão aqui -->
+      </div>
+      <div id="resultado-diagnostico">
+        <!-- o resultado dinâmico aparecerá aqui -->
+      </div>
+    </section>
+    <!-- Seção 2: Pilares Técnicos -->
+    <section id="pilares">
+      <h2>Por que um site profissional muda o jogo</h2>
+      <ul>
+        <li><strong>Propriedade total:</strong> seu endereço, suas regras, sem depender de algoritmo.</li>
+        <li><strong>Encontrado no Google:</strong> clientes pesquisam pelo seu serviço todos os dias.</li>
+        <li><strong>Segurança real:</strong> conexão criptografada (HTTPS) e proteção de dados.</li>
+        <li><strong>Desempenho:</strong> carregamento rápido no celular e no computador.</li>
+      </ul>
+    </section>
 
-        <!-- Seção 4: contato / orçamento -->
-        <section id="contato">
-            <h2>Pronto para construir seu território na internet?</h2>
-            <p>Em breve, aqui ficará o formulário conectado ao nosso Back-end seguro.</p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2026 Mr.Locust - Software Solutions. Todos os direitos reservados. </p>
-    </footer>
-    <script src="script.js"></script>
+    <!-- Seção 4: contato / orçamento -->
+    <section id="contato">
+
+      <h2>Pronto para construir seu território na internet?</h2>
+      <p>
+        conte rapidamente sobre seu negócio para receber uma proposta técnica sob medida.</p>
+
+      <form id="form-contato" class="contato-form">
+        <div class="form-group">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex: Maria Oliveira" required minlength="2" maxlength="80">
+        </div>
+        <div class="form-group">
+          <label for="contato-cliente">WhatsApp ou E-mail</label>
+          <input type="text" id="contato-cliente" name="contato" placeholder="Ex: (11) 99999-9999 ou maria@empresa.com"
+            required maxlength="100">
+        </div>
+        <div class="form-group">
+          <label for="ramo-select">Ramo do seu negócio</label>
+          <select id="ramo-select" name="ramo" required>
+            <option value="">Selecione um segmento...</option>
+            <option value="comercio">Comércio &amp; Lojas</option>
+            <option value="saude">Saúde &amp; Clínicas</option>
+            <option value="servicos">Serviços &amp; Autônomos</option>
+            <option value="alimentacao">Alimentação &amp; Delivery</option>
+            <option value="outro">Outro Ramo / Empresa</option>
+          </select>
+        </div>
+
+
+        <div class="form-group">
+          <label for="mensagem">O que você precisa hoje?</label>
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Ex: Hoje só vendo pelo Instagram e quero aparecer no google..."
+            required maxlength="600"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Solicitar proposta técnica</button>
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mr.Locust - Software Solutions. Todos os direitos reservados. </p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 
 </html>

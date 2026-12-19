@@ -39,7 +39,9 @@ const diagnosticos = [
   // 2. Conectando o JavaScript aos elementos do HTML (DOM)
 const ramosContainer = document.getElementById('ramos-container');
 const resultadoBox = document.getElementById('resultado-diagnostico');
-
+const formContato = document.getElementById('form-contato');
+const ramoSelect = document.getElementById('ramo-select');
+const formFeedback = document.getElementById('form-feedback');
 // Estado inicial antes de o usuário clicar
 resultadoBox.innerHTML = '<p class="diag-placeholder">// Selecione um segmento acima para executar o diagnóstico técnico...</p>';
 
@@ -77,6 +79,9 @@ function mostrarDiagnostico(item) {
 
   const cta = document.createElement('a');
   cta.href = '#contato';
+  cta.addEventListener('click',() => {
+    ramoSelect.value = item.id;
+  });
   cta.className = 'btn-primary';
   cta.textContent = `Quero um site para ${item.nome}`;
 
@@ -101,4 +106,26 @@ diagnosticos.forEach((item) => {
   });
 
   ramosContainer.appendChild(botao);
+});
+// 5. Capturando o envio do formulário (pronto para conectar ao Back-end!)
+formContato.addEventListener('submit', (event) => {
+  event.preventDefault(); // impede o navegador de carregar a página
+
+  const dados = {
+    nome: formContato.nome.value.trim(),
+    contato: formContato.contato.value.trim(),
+    ramo: formContato.ramo.value,
+    mensagem: formContato.mensagem.value.trim()
+  };
+  if(!dados.nome || !dados.contato || !dados.ramo || !dados.mensagem) {
+    formFeedback.className = 'form-feedback erro';
+    formFeedback.textContent = '// Preencher todos os campos antes de enviar.';
+    return;
+  }
+
+  console.log('Pedido pronto parar enviar ao Beck-end:', dados);
+
+  formFeedback.className = 'form-feedback sucesso';
+  formFeedback.textContent = `// Recebido, ${dados.nome}! (simulação Front-end - próximo passo: salvar no Back-end!)`;
+  formContato.reset();
 });

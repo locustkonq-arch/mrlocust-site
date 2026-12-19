@@ -337,3 +337,67 @@ section > p {
     max-width: 260px;
   }
 }
+/* 9. Formulário de Contato */
+.contato-form{
+  max-width:640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--sage);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--cyan);
+}
+
+.contato-form button[type="submit"] {
+  border: none;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  align-self: flex-start;
+}
+
+.form-feedback {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  min-height: 24px;
+}
+
+.form-feedback.sucesso {
+  color: var(--sage);
+}
+
+.form-feedback.erro {
+  color: #ff6b6b;
+}
