@@ -1,41 +1,78 @@
+require('dotenv').config(); // Sempre na linha 1 para carregar o arquivo .env
+
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
-const fs = require('fs/promises');
-const path = require('path');
+const { rateLimit } = require('express-rate-limit');
+const { inserirLead, listarLeads } = require('./database');
 const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 
-// Camadas de segurança e leitura de JSON
+// 1. Camadas globais de segurança
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: ALLOWED_ORIGIN }));
 app.use(express.json({ limit: '10kb' }));
 
-// Onde os pedidos serão salvos
-const DATA_DIR = path.join(__dirname, 'data');
-const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
-const RAMOS_PERMITIDOS = ['comercio', 'saude', 'servicos', 'alimentacao', 'outro'];
+// 2. Proteção anti-spam exclusiva para o formulário de contato
+const contatoLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // Janela de 15 minutos
+  limit: 5, // Máximo de 5 envios por IP nessa janela
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { erro: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.' }
+});
 
-// Função auxiliar para salvar um novo pedido em arquivo JSON
-async function salvarLead(novoLead) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-
-  let leads = [];
-  try {
-    const conteudo = await fs.readFile(LEADS_FILE, 'utf-8');
-    leads = JSON.parse(conteudo);
-  } catch (erro) {
-    // Se o arquivo ainda não existir, começamos com lista vazia
-    if (erro.code !== 'ENOENT') throw erro;
+// 3. Middleware de autenticação da área administrativa (Bearer Token)
+function autenticarAdmin(req, res, next) {
+  const adminToken = process.env.ADMIN_TOKEN;
+  if (!adminToken) {
+    return res.status(500).json({ erro: 'Token administrativo não configurado no servidor.' });
   }
 
+  const authHeader = req.headers.authorization || '';
+  if (!authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ erro: 'Acesso não autorizado.' });
+  }
+
+  const tokenRecebido = authHeader.slice(7); // Remove o prefixo "Bearer "
+  const bufRecebido = Buffer.from(tokenRecebido);
+  const bufEsperado = Buffer.from(adminToken);
+
+  const valido =
+    bufRecebido.length === bufEsperado.length &&
+    crypto.timingSafeEqual(bufRecebido, bufEsperado);
+
+  if (!valido) {
+    return res.status(401).json({ erro: 'Token inválido.' });
+  }
+
+  next(); // Token válido! Libera a entrada na rota
+}
+
+// 4. Armazenamento de leads (reaproveitando leitura e escrita)
+const RAMOS_PERMITIDOS = ['comercio', 'saude', 'servicos', 'alimentacao', 'outro'];
+
+async function lerLeads() {
+  try {
+    const conteudo = await fs.readFile(LEADS_FILE, 'utf-8');
+    return JSON.parse(conteudo);
+  } catch (erro) {
+    if (erro.code === 'ENOENT') return [];
+    throw erro;
+  }
+}
+
+async function salvarLead(novoLead) {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+  const leads = await lerLeads();
   leads.push(novoLead);
   await fs.writeFile(LEADS_FILE, JSON.stringify(leads, null, 2), 'utf-8');
 }
 
-// Rota 1: Health Check (padrão DevOps para conferir se a API está viva)
+// Rota 1: Health Check (pública)
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -44,12 +81,11 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Rota 2: Receber e salvar pedidos de orçamento do formulário
-app.post('/api/contato', async (req, res) => {
+// Rota 2: Receber pedidos do formulário (pública, protegida por Rate Limit)
+app.post('/api/contato', contatoLimiter, async (req, res) => {
   try {
     const { nome, contato, ramo, mensagem } = req.body || {};
 
-    // Validação rigorosa no servidor
     if (
       typeof nome !== 'string' ||
       typeof contato !== 'string' ||
@@ -84,7 +120,7 @@ app.post('/api/contato', async (req, res) => {
       return res.status(400).json({ erro: 'A mensagem deve ter entre 5 e 600 caracteres.' });
     }
 
-    await salvarLead(leadLimpo);
+    inserirLead(leadLimpo);
     console.log(`[NOVO LEAD] ${leadLimpo.nome} (${leadLimpo.ramo})`);
 
     return res.status(201).json({
@@ -94,6 +130,27 @@ app.post('/api/contato', async (req, res) => {
   } catch (erro) {
     console.error('Erro ao salvar pedido:', erro);
     return res.status(500).json({ erro: 'Erro interno no servidor. Tente novamente.' });
+  }
+});
+
+// Rota 3: Listar leads do banco SQL (PRIVADA — aceita filtro ?ramo=...)
+app.get('/api/leads', autenticarAdmin, (req, res) => {
+  try {
+    const { ramo } = req.query;
+
+    if (ramo && !RAMOS_PERMITIDOS.includes(ramo)) {
+      return res.status(400).json({ erro: 'Filtro de segmento inválido.' });
+    }
+
+    const leads = listarLeads(ramo);
+    return res.json({
+      total: leads.length,
+      filtro: ramo || 'todos',
+      leads
+    });
+  } catch (erro) {
+    console.error('Erro ao listar pedidos:', erro);
+    return res.status(500).json({ erro: 'Erro interno ao buscar pedidos.' });
   }
 });
 
