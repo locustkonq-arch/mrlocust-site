@@ -28,6 +28,15 @@ const diagnosticos = [
     busca: '"cardápio [nome do restaurante]" ou "delivery [tipo de comida]"',
     solucao: 'Cardápio digital ultra rápido, fácil de abrir no celular, sem intermediários e com pedido direto.'
   },
+
+    {
+    id: 'igrejas',
+    nome: 'Igrejas & Eventos',
+    dor: 'Membros e visitantes perdem horários de cultos, congressos e inscrições espalhados em vários grupos de WhatsApp e posts antigos.',
+    busca: '"igreja perto de mim", "horário de culto [nome]" ou "inscrição congresso [evento]"',
+    solucao: 'Portal centralizado com agenda atualizada, inscrições online rápidas, localização no mapa, transmissões e página dedicada para cada evento.'
+  },
+  
   {
     id: 'outro',
     nome: 'Outro Ramo / Empresa',

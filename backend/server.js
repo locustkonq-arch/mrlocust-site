@@ -73,7 +73,7 @@ function autenticarAdmin(req, res, next) {
 }
 
 // 4. Armazenamento de leads (reaproveitando leitura e escrita)
-const RAMOS_PERMITIDOS = ['comercio', 'saude', 'servicos', 'alimentacao', 'outro'];
+const RAMOS_PERMITIDOS = ['comercio', 'saude', 'servicos', 'alimentacao', 'igrejas', 'outro'];
 
 async function lerLeads() {
   try {
