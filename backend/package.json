@@ -1,13 +1,17 @@
 {
-  "name": "backend",
+  "name": "mrlocust-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API e servidor web da Mr.Locust Software Solutions",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Victor Araujo",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

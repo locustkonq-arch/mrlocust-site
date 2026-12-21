@@ -6,15 +6,35 @@ const cors = require('cors');
 const { rateLimit } = require('express-rate-limit');
 const { inserirLead, listarLeads } = require('./database');
 const crypto = require('crypto');
+const path = require('path'); 
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 
-// 1. Camadas globais de segurança
-app.use(helmet());
+// Necessário atrás de proxies HTTPS na nuvem (para o Rate Limit ler o IP real)
+app.set('trust proxy', 1);
+
+// 1. Camadas globais de segurança (CSP liberando apenas nosso site + Google Fonts)
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        imgSrc: ["'self'", 'data:'],
+        scriptSrc: ["'self'"]
+      }
+    }
+  })
+);
 app.use(cors({ origin: ALLOWED_ORIGIN }));
 app.use(express.json({ limit: '10kb' }));
+
+// Serve o Front-end (HTML, CSS, JS e imagens) a partir do próprio Express
+const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
+app.use(express.static(FRONTEND_DIR));
 
 // 2. Proteção anti-spam exclusiva para o formulário de contato
 const contatoLimiter = rateLimit({

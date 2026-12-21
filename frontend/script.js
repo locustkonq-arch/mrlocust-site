@@ -133,7 +133,7 @@ formContato.addEventListener('submit', async (event) => {
     formFeedback.className = 'form-feedback';
     formFeedback.textContent = '// Conectando ao servidor Mr.Locust...';
 
-    const resposta = await fetch('http://localhost:3000/api/contato', {
+const resposta = await fetch('/api/contato', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -160,4 +160,83 @@ formContato.addEventListener('submit', async (event) => {
     botaoSubmit.disabled = false;
     botaoSubmit.textContent = 'Solicitar proposta técnica';
   }
+});
+// 6. Efeito de Decodificação de Texto + Animação por Estágio (IntersectionObserver)
+const CARACTERES_CIPHER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#<>[]';
+const prefereMenosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function decodificarTexto(elemento) {
+  if (!elemento) return;
+
+  // Guarda o texto verdadeiro no atributo data-* para nunca perdê-lo
+  if (!elemento.dataset.textoOriginal) {
+    elemento.dataset.textoOriginal = elemento.textContent.trim();
+  }
+
+  const textoOriginal = elemento.dataset.textoOriginal;
+  if (prefereMenosMovimento) {
+    elemento.textContent = textoOriginal;
+    return;
+  }
+
+  // Se já existir uma animação rodando nesse elemento, cancela antes de iniciar outra
+  if (elemento._timerDecode) {
+    clearInterval(elemento._timerDecode);
+  }
+
+  let progresso = 0;
+  // Calcula a velocidade proporcional ao tamanho do texto (termina em ~0.65s)
+  const passo = Math.max(0.5, textoOriginal.length / 26);
+
+  elemento.classList.add('decodificando');
+
+  elemento._timerDecode = setInterval(() => {
+    const textoAtual = textoOriginal
+      .split('')
+      .map((letra, indice) => {
+        if (letra === ' ') return ' '; // Preserva espaços para não quebrar o layout
+        if (indice < progresso) return textoOriginal[indice];
+        const aleatorio = Math.floor(Math.random() * CARACTERES_CIPHER.length);
+        return CARACTERES_CIPHER[aleatorio];
+      })
+      .join('');
+
+    elemento.textContent = textoAtual;
+    progresso += passo;
+
+    if (progresso >= textoOriginal.length) {
+      clearInterval(elemento._timerDecode);
+      elemento.textContent = textoOriginal;
+      elemento.classList.remove('decodificando');
+    }
+  }, 25);
+}
+
+// Observa cada seção (<section>) conforme o usuário navega pela página
+const secoes = document.querySelectorAll('main section');
+
+const observadorEstagios = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach((entrada) => {
+      const secao = entrada.target;
+
+      if (entrada.isIntersecting) {
+        secao.classList.add('visivel');
+
+        // Decodifica os títulos e etiquetas técnicas daquele estágio
+        const alvos = secao.querySelectorAll('h1, h2, .eyebrow, .processo-step span');
+        alvos.forEach((alvo, indice) => {
+          setTimeout(() => decodificarTexto(alvo), indice * 120);
+        });
+      } else {
+        // Quando a seção sai da tela, reseta para animar de novo ao voltar
+        secao.classList.remove('visivel');
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+secoes.forEach((secao) => {
+  secao.classList.add('revelar');
+  observadorEstagios.observe(secao);
 });
