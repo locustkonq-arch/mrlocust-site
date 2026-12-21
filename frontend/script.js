@@ -141,8 +141,13 @@ formContato.addEventListener('submit', async (event) => {
     botaoSubmit.textContent = 'Enviando...';
     formFeedback.className = 'form-feedback';
     formFeedback.textContent = '// Conectando ao servidor Mr.Locust...';
+    // Se rodar no PC (localhost), chama a API local; na internet (Vercel), chama a API no Render
+    const API_URL =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? '/api/contato'
+        : 'https://mrlocust.onrender.com/api/contato';
 
-const resposta = await fetch('/api/contato', {
+    const resposta = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
