@@ -5,25 +5,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mr.Locust | Software Solutions </title>
-  <link rel="icon" type="image/png" href="assets/lg-frente.png">
+  <link rel="icon" type="image/png" href="assets/mr_locust_3d_head.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap"
-    rel="stylesheet">
+       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Share+Tech+Mono&display=swap" 
+       rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <header class="site-header">
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+   <header class="site-header">
     <a href="#inicio" class="brand">
-      <img src="assets/lg-frente.png" alt="Mascote Mr.Locust" class="brand-logo">
+      <img src="assets/mr_locust_3d_head.png" alt="Mascote Mr.Locust" class="brand-logo">
       <span>Mr.Locust <small>// Software Solutions</small></span>
     </a>
-    <nav class="site-nav">
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Abrir menu de navegação"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav">
       <a href="#diagnostico">Diagnóstico</a>
-      <a href="#pilares">Por que ter um site</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#comparativo">Comparativo</a>
       <a href="#contato" class="btn-nav">Iniciar Projeto</a>
     </nav>
   </header>
@@ -32,8 +48,14 @@
     <!-- Seção 1: Abertura (Hero) -->
     <section id="inicio" class="hero">
       <div class="hero-content">
-        <p class="eyebrow">// ENGENHARIA WEB SOB MEDIDA</p>
-        <h1>Depender só de redes sociais é construir seu negócio em terreno alugado.</h1>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>AGENDA ABERTA  |  PROJETOS SOB MEDIDA</span>
+        </div>
+        <h1>
+          <span class="decode-part">Depender só de redes sociais é construir seu negócio em</span>
+          <span class="destaque-texto decode-part">terreno alugado.</span>
+        </h1>
         <p class="hero-subtitle">
           Eu desenvolvo sites rápidos, seguros e sob medida para transformar visitantes
           em clientes — seja qual for o ramo do seu negócio.
@@ -45,13 +67,18 @@
       </div>
 
       <div class="hero-visual">
-        <img src="assets/mr_locust_stk.png" alt="Ilustração Mr.Locust programando" class="hero-mascot">
+        <div class="mascot-stage" id="mascot-stage">
+          <img src="assets/mr_locust_3d.jpg" alt="Mascote 3D Mr.Locust programando" class="hero-mascot">
+        </div>
       </div>
     </section>
     <!-- Seção 2 : Diagnóstico Interativo -->
     <section id="diagnostico">
       <h2>Descubra o que seu negócio está perdendo sem um site</h2>
       <p>Escolha o seu segmento abaixo para ver o diagnóstico técnico:</p>
+           <p class="scroll-hint" aria-hidden="true">
+        // deslize para o lado <span class="scroll-arrow">&rarr;</span>
+      </p>
       <div id="ramos-container">
         <!-- Os botões interativos estarão aqui -->
       </div>
@@ -74,31 +101,31 @@
       <p class="eyebrow">// COMPARATIVO DE INFRAESTRUTURA</p>
       <h2>Terreno alugado vs. Território próprio</h2>
       <p>Veja na prática o que muda quando seu negócio deixa de depender apenas de algoritmos:</p>
-      
+
       <div class="compare-grid">
-          <article class="compare-card compare-bad">
-            <span class="compare-badge">STATUS // DEPENDENTE</span>
-            <h3>Apenas Redes Sociais</h3>
-            <ul>
+        <article class="compare-card compare-bad">
+          <span class="compare-badge">STATUS // DEPENDENTE</span>
+          <h3>Apenas Redes Sociais</h3>
+          <ul>
 
-                <li>Alcance controlado por algoritmo (cai sem aviso prévio).</li>
-                <li>Invisível para quem pesquisa diretamente no Google.</li>
-                <li>Risco de bloqueio, invasão ou perda de conta sem suporte.</li>
-                <li>Concorrentes aparecem em anúncio no meio do seu perfil.</li>
+            <li>Alcance controlado por algoritmo (cai sem aviso prévio).</li>
+            <li>Invisível para quem pesquisa diretamente no Google.</li>
+            <li>Risco de bloqueio, invasão ou perda de conta sem suporte.</li>
+            <li>Concorrentes aparecem em anúncio no meio do seu perfil.</li>
 
-            </ul>
-          </article>
+          </ul>
+        </article>
 
-          <article class="compare-card compare-good">
-            <span class="compare-badge">STATUS // MR.LOCUST</span>
-            <h3>Site profissional Sob Medida</h3>
-            <ul>
-                <li>Endereço próprio (.com.br), 100% sob seu controle 24h por dia.</li>
-                <li>Estruturado para ser encontrado por clientes prontos no Google.</li>
-                <li>Conexão criptografada (HTTPS) e formulário seguro com Back-end.</li>
-                <li>Experiência focada apenas no seu negócio, guiando até o orçamento</li>
-            </ul>
-          </article>
+        <article class="compare-card compare-good">
+          <span class="compare-badge">STATUS // MR.LOCUST</span>
+          <h3>Site profissional Sob Medida</h3>
+          <ul>
+            <li>Endereço próprio (.com.br), 100% sob seu controle 24h por dia.</li>
+            <li>Estruturado para ser encontrado por clientes prontos no Google.</li>
+            <li>Conexão criptografada (HTTPS) e formulário seguro com Back-end.</li>
+            <li>Experiência focada apenas no seu negócio, guiando até o orçamento</li>
+          </ul>
+        </article>
       </div>
 
       <div class="processo-grid">
@@ -130,7 +157,8 @@
       <form id="form-contato" class="contato-form">
         <div class="form-group">
           <label for="nome">Seu nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Ex: Maria Oliveira" required minlength="2" maxlength="80">
+          <input type="text" id="nome" name="nome" placeholder="Ex: Maria Oliveira" required minlength="2"
+            maxlength="80">
         </div>
         <div class="form-group">
           <label for="contato-cliente">WhatsApp ou E-mail</label>
@@ -153,8 +181,9 @@
 
         <div class="form-group">
           <label for="mensagem">O que você precisa hoje?</label>
-          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Ex: Hoje só vendo pelo Instagram e quero aparecer no google..."
-            required maxlength="600"></textarea>
+          <textarea id="mensagem" name="mensagem" rows="4"
+            placeholder="Ex: Hoje só vendo pelo Instagram e quero aparecer no google..." required
+            maxlength="600"></textarea>
         </div>
 
         <button type="submit" class="btn-primary">Solicitar proposta técnica</button>

@@ -233,7 +233,7 @@ const observadorEstagios = new IntersectionObserver(
         secao.classList.add('visivel');
 
         // Decodifica os títulos e etiquetas técnicas daquele estágio
-        const alvos = secao.querySelectorAll('h1, h2, .eyebrow, .processo-step span');
+        const alvos = secao.querySelectorAll('.decode-part, h2, .eyebrow, .processo-step span');
         alvos.forEach((alvo, indice) => {
           setTimeout(() => decodificarTexto(alvo), indice * 120);
         });
@@ -249,3 +249,114 @@ secoes.forEach((secao) => {
   secao.classList.add('revelar');
   observadorEstagios.observe(secao);
 });
+
+// 7. Efeito 3D Tilt interativo no mascote seguindo o cursor do mouse
+const mascotStage = document.getElementById('mascot-stage');
+const heroMascot = document.querySelector('.hero-mascot');
+
+if (mascotStage && heroMascot && !prefereMenosMovimento) {
+  mascotStage.addEventListener('mousemove', (event) => {
+    const rect = mascotStage.getBoundingClientRect();
+    // Converte a posição do mouse para um intervalo de -1 a +1 a partir do centro
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    const rotateY = x * 16;  // Inclina horizontalmente (até ±8 graus)
+    const rotateX = -y * 16; // Inclina verticalmente (até ±8 graus)
+
+    heroMascot.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+  });
+
+  mascotStage.addEventListener('mouseleave', () => {
+    heroMascot.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+}
+
+// 8. Chuva de Código estilo Matrix com HTML5 Canvas (paleta Mr.Locust)
+const canvasMatrix = document.getElementById('matrix-bg');
+
+if (canvasMatrix) {
+  const ctx = canvasMatrix.getContext('2d');
+  const CARACTERES_MATRIX = '01<>{}[]/\\$#=+*;:MRLOCUST';
+  const tamanhoFonte = 15;
+  let colunas = 0;
+  let gotas = [];
+
+  function ajustarCanvas() {
+    canvasMatrix.width = window.innerWidth;
+    canvasMatrix.height = window.innerHeight;
+    colunas = Math.floor(canvasMatrix.width / tamanhoFonte);
+
+    // Espalha as gotas em alturas aleatórias para não cair tudo em bloco no 1º segundo
+    gotas = Array.from({ length: colunas }, () =>
+      Math.floor(Math.random() * (canvasMatrix.height / tamanhoFonte))
+    );
+  }
+
+  ajustarCanvas();
+  window.addEventListener('resize', ajustarCanvas);
+
+  let ultimoQuadro = 0;
+  const intervaloMs = 50; // ~20 FPS: movimento clássico de terminal sem pesar a CPU
+
+  function desenharMatrix(tempoAtual) {
+    if (!prefereMenosMovimento) {
+      requestAnimationFrame(desenharMatrix);
+    }
+
+    if (tempoAtual - ultimoQuadro < intervaloMs) return;
+    ultimoQuadro = tempoAtual;
+
+    // Véu translúcido com a cor exata do fundo (#0d1214) cria o rastro luminoso das letras
+    ctx.fillStyle = 'rgba(13, 18, 20, 0.08)';
+    ctx.fillRect(0, 0, canvasMatrix.width, canvasMatrix.height);
+
+    ctx.font = `${tamanhoFonte}px "JetBrains Mono", monospace`;
+
+    for (let i = 0; i < gotas.length; i++) {
+      const char = CARACTERES_MATRIX[Math.floor(Math.random() * CARACTERES_MATRIX.length)];
+      const x = i * tamanhoFonte;
+      const y = gotas[i] * tamanhoFonte;
+
+      // Alterna entre ciano e verde-sálvia da identidade Mr.Locust
+      ctx.fillStyle = i % 3 === 0 ? '#38d9f5' : '#7fa686';
+      ctx.fillText(char, x, y);
+
+      // Quando chega no fim da tela, reinicia no topo em momentos aleatórios
+      if (y > canvasMatrix.height && Math.random() > 0.975) {
+        gotas[i] = 0;
+      }
+
+      gotas[i]++;
+    }
+  }
+
+  requestAnimationFrame(desenharMatrix);
+}
+// 9. Menu Mobile interativo (abre/fecha e fecha automaticamente ao escolher uma seção)
+const menuToggle = document.getElementById('menu-toggle');
+const siteNav = document.getElementById('site-nav');
+
+if (menuToggle && siteNav) {
+  function fecharMenu() {
+    menuToggle.classList.remove('aberto');
+    siteNav.classList.remove('aberto');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    const estaAberto = siteNav.classList.toggle('aberto');
+    menuToggle.classList.toggle('aberto', estaAberto);
+    menuToggle.setAttribute('aria-expanded', String(estaAberto));
+  });
+
+  // Fecha o menu automaticamente quando o visitante clica em qualquer link
+  siteNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', fecharMenu);
+  });
+
+  // Fecha também se apertar a tecla ESC
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') fecharMenu();
+  });
+}
