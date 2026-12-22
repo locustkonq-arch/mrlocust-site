@@ -74,7 +74,42 @@ function autenticarAdmin(req, res, next) {
 
 // 4. Armazenamento de leads (reaproveitando leitura e escrita)
 const RAMOS_PERMITIDOS = ['comercio', 'saude', 'servicos', 'alimentacao', 'igrejas', 'outro'];
+// Envia notificação em tempo real para o Discord (isolada para nunca quebrar o formulário)
+async function notificarDiscord(lead) {
+  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+  if (!webhookUrl) return; // Se não estiver configurado, segue normalmente
 
+  try {
+    const resposta = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(5000), // Timeout de 5s para não travar o cliente
+      body: JSON.stringify({
+        username: 'Mr.Locust',
+        embeds: [
+          {
+            title: 'Novo pedido de orçamento recebido!',
+            color: 0x38d9f5, // Ciano oficial da Mr.Locust
+            fields: [
+              { name: 'Cliente', value: lead.nome, inline: true },
+              { name: 'Segmento', value: lead.ramo.toUpperCase(), inline: true },
+              { name: 'WhatsApp / E-mail', value: lead.contato, inline: false },
+              { name: 'Mensagem', value: lead.mensagem, inline: false }
+            ],
+            footer: { text: `Protocolo: ${lead.id.slice(0, 8)}` },
+            timestamp: lead.criadoEm
+          }
+        ]
+      })
+    });
+
+    if (!resposta.ok) {
+      console.error('Discord respondeu com erro:', resposta.status);
+    }
+  } catch (erro) {
+    console.error('Falha ao notificar Discord:', erro.message);
+  }
+}
 async function lerLeads() {
   try {
     const conteudo = await fs.readFile(LEADS_FILE, 'utf-8');
@@ -142,6 +177,8 @@ app.post('/api/contato', contatoLimiter, async (req, res) => {
 
     inserirLead(leadLimpo);
     console.log(`[NOVO LEAD] ${leadLimpo.nome} (${leadLimpo.ramo})`);
+    
+    await notificarDiscord(leadLimpo);
 
     return res.status(201).json({
       mensagem: 'Pedido recebido com sucesso pela Mr.Locust!',
