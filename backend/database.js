@@ -23,42 +23,40 @@ db.exec(`
    ); 
 `);
 
-// 2. Prepared Statements( o '?' protege contra ataques de SQL Injection!)
-const stmtInserir = db.prepare(`
-    
-   INSERT INTO leads(id, nome, contato, ramo, mensagem, criado_em)
-    VALUES (?, ?, ?, ?, ?, ?)
-`);
-
-const stmtListarTodos = db.prepare(`
-     SELECT id, nome, contato, ramo, mensagem, status, criado_em
-    FROM leads
-    ORDER BY criado_em DESC
-`);
-
-const stmtListarPorRamo = db.prepare(`
-    SELECT id, nome, contato, ramo, mensagem, status, criado_em
-    FROM leads
-    WHERE ramo = ?
-    ORDER BY criado_em DESC
-`);
-
+// 2. Prepared Statements criados por consulta (protege contra SQL Injection e compatível com Node 22+)
 function inserirLead(lead) {
-    stmtInserir.run(
-        lead.id,
-        lead.nome,
-        lead.contato,
-        lead.ramo,
-        lead.mensagem,
-        lead.criadoEm
-    );
+  const stmt = db.prepare(`
+    INSERT INTO leads (id, nome, contato, ramo, mensagem, criado_em)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `);
+
+  stmt.run(
+    lead.id,
+    lead.nome,
+    lead.contato,
+    lead.ramo,
+    lead.mensagem,
+    lead.criadoEm
+  );
 }
 
 function listarLeads(ramo) {
-    if(ramo) {
-        return stmtListarPorRamo.all(ramo);
-    }
-    return stmtListarTodos.all();
+  if (ramo) {
+    const stmt = db.prepare(`
+      SELECT id, nome, contato, ramo, mensagem, status, criado_em
+      FROM leads
+      WHERE ramo = ?
+      ORDER BY criado_em DESC
+    `);
+    return stmt.all(ramo);
+  }
+
+  const stmt = db.prepare(`
+    SELECT id, nome, contato, ramo, mensagem, status, criado_em
+    FROM leads
+    ORDER BY criado_em DESC
+  `);
+  return stmt.all();
 }
 
-module.exports = {inserirLead, listarLeads };
+module.exports = { inserirLead, listarLeads };

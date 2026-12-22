@@ -1044,3 +1044,12 @@ section {
     animation: deslizarSeta 1.4s ease-in-out infinite;
   }
 }
+
+/* Mantém o tema escuro mesmo quando o navegafor autocompleta o formulário */
+.form-grup input:-webkit-autofill,
+.form-grup input:-webkit-autofill:hover,
+.form-grup input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
