@@ -110,24 +110,7 @@ async function notificarDiscord(lead) {
     console.error('Falha ao notificar Discord:', erro.message);
   }
 }
-async function lerLeads() {
-  try {
-    const conteudo = await fs.readFile(LEADS_FILE, 'utf-8');
-    return JSON.parse(conteudo);
-  } catch (erro) {
-    if (erro.code === 'ENOENT') return [];
-    throw erro;
-  }
-}
 
-async function salvarLead(novoLead) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const leads = await lerLeads();
-  leads.push(novoLead);
-  await fs.writeFile(LEADS_FILE, JSON.stringify(leads, null, 2), 'utf-8');
-}
-
-// Rota 1: Health Check (pública)
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',

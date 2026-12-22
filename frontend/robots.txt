@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrlocust-site-frontend.vercel.app/sitemap.xml
+Sitemap: https://mrlocust.vercel.app/sitemap.xml
