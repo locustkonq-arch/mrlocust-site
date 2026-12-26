@@ -368,7 +368,7 @@ if (menuToggle && siteNav) {
 // 11. Efeito Holofote (Spotlight) seguindo o mouse nos sub-painéis (com Event Delegation)
 if (!prefereMenosMovimento) {
   document.addEventListener('mousemove', (event) => {
-    const painel = event.target.closest('#pilares li, .processo-step, .diag-card');
+    const painel = event.target.closest('#pilares li, .processo-step, .diag-card, .ramo-btn');
     if (!painel) return;
 
     const rect = painel.getBoundingClientRect();
@@ -416,3 +416,21 @@ const observadorMenu = new IntersectionObserver(
 );
 
 secoes.forEach((secao) => observadorMenu.observe(secao));
+
+// 13. Botões Magnéticos no Hero (apenas em dispositivos com mouse)
+const temMouse = window.matchMedia('(pointer: fine)').matches;
+
+if (!prefereMenosMovimento && temMouse) {
+  document.querySelectorAll('.hero-actions a').forEach((botao) => {
+    botao.addEventListener('mousemove', (event) => {
+      const rect = botao.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) * 0.22;
+      const y = (event.clientY - rect.top - rect.height / 2) * 0.22;
+      botao.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    botao.addEventListener('mouseleave', () => {
+      botao.style.transform = 'translate(0px, 0px)';
+    });
+  });
+}

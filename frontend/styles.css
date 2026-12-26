@@ -1270,3 +1270,173 @@ section {
     display: none;
   }
 }
+/* 20. Dinamismo nos Botões de Ramos e Sub-cards do Diagnóstico */
+.ramo-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 217, 245, 0.18);
+  background:
+    radial-gradient(
+      140px circle at var(--mx, -200px) var(--my, -200px),
+      rgba(56, 217, 245, 0.2),
+      transparent 70%
+    ),
+    linear-gradient(180deg, rgba(19, 28, 32, 0.9), rgba(12, 17, 20, 0.92));
+  transition: transform 0.2s ease, box-shadow 0.25s ease, color 0.2s ease;
+}
+
+.ramo-btn:hover,
+.ramo-btn.ativo {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(
+      160px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 217, 245, 0.22),
+      transparent 70%
+    ) padding-box,
+    linear-gradient(180deg, rgba(24, 48, 54, 0.94), rgba(13, 22, 26, 0.96)) padding-box,
+    conic-gradient(
+      from var(--angulo),
+      rgba(31, 48, 54, 0.5) 0deg,
+      rgba(31, 48, 54, 0.5) 220deg,
+      var(--cyan) 300deg,
+      var(--sage) 340deg,
+      rgba(31, 48, 54, 0.5) 360deg
+    ) border-box;
+  animation: girarBorda 4s linear infinite;
+  box-shadow: 0 6px 20px rgba(56, 217, 245, 0.18);
+}
+
+/* Sub-cards do Diagnóstico com entrada em cascata + borda luminosa giratória */
+@keyframes entrarCard {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.diag-card {
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(
+      220px circle at var(--mx, -200px) var(--my, -200px),
+      rgba(56, 217, 245, 0.18),
+      transparent 70%
+    ) padding-box,
+    linear-gradient(180deg, rgba(16, 24, 28, 0.92), rgba(11, 16, 18, 0.95)) padding-box,
+    conic-gradient(
+      from var(--angulo),
+      rgba(31, 48, 54, 0.5) 0deg,
+      rgba(31, 48, 54, 0.5) 250deg,
+      var(--cyan) 310deg,
+      var(--sage) 340deg,
+      rgba(31, 48, 54, 0.5) 360deg
+    ) border-box;
+  /* Combina duas animações: entrada suave (1x) + borda giratória contínua */
+  animation:
+    entrarCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+    girarBorda 8s linear infinite;
+}
+
+.diag-card:nth-child(1) { animation-delay: 0s, 0s; }
+.diag-card:nth-child(2) { animation-delay: 0.08s, -2.5s; }
+.diag-card:nth-child(3) { animation-delay: 0.16s, -5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ramo-btn:hover,
+  .ramo-btn.ativo,
+  .diag-card {
+    animation: none;
+  }
+}
+/* 21. Dinamismo Exclusivo dos Botões (Scanner + Cortina Deslizante + Magnético) */
+.btn-primary,
+.btn-secondary,
+.site-nav .btn-nav {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* Mantém o ::before atrás do texto, mas acima do fundo da página */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Botão Principal: feixe de scanner luminoso atravessando em diagonal */
+.btn-primary::before,
+.site-nav .btn-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.site-nav .btn-nav:hover::before {
+  left: 140%;
+}
+
+.btn-primary:hover,
+.site-nav .btn-nav:hover {
+  box-shadow: 0 0 24px rgba(56, 217, 245, 0.45);
+}
+
+/* Pulso automático discreto apenas no botão principal do Hero */
+@keyframes scannerHero {
+  0%, 78% { left: -130%; }
+  94%, 100% { left: 140%; }
+}
+
+.hero .btn-primary::before {
+  animation: scannerHero 5.5s ease-in-out infinite;
+}
+
+/* Botão Secundário: preenchimento deslizante da esquerda para a direita */
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(43, 85, 90, 0.75), rgba(56, 217, 245, 0.22));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-secondary:hover {
+  border-color: var(--cyan);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(56, 217, 245, 0.2);
+}
+
+/* Sensação tátil de clique em todos os botões */
+.btn-primary:active,
+.btn-secondary:active,
+.site-nav .btn-nav:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .btn-primary::before {
+    animation: none;
+  }
+}
