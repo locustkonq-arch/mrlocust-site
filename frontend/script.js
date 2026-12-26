@@ -365,3 +365,54 @@ if (menuToggle && siteNav) {
     if (event.key === 'Escape') fecharMenu();
   });
 }
+// 11. Efeito Holofote (Spotlight) seguindo o mouse nos sub-painéis (com Event Delegation)
+if (!prefereMenosMovimento) {
+  document.addEventListener('mousemove', (event) => {
+    const painel = event.target.closest('#pilares li, .processo-step, .diag-card');
+    if (!painel) return;
+
+    const rect = painel.getBoundingClientRect();
+    painel.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    painel.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  });
+}
+// 12. Barra de Progresso + Régua Lateral 01-05 + Scroll Spy no Menu
+const barraProgresso = document.getElementById('scroll-progress');
+const itensRegua = document.querySelectorAll('.rail-item');
+const linksMenu = document.querySelectorAll('.site-nav a[href^="#"]');
+
+function atualizarProgressoLeitura() {
+  if (!barraProgresso) return;
+  const alturaRolavel = document.documentElement.scrollHeight - window.innerHeight;
+  if (alturaRolavel <= 0) return;
+  const percentual = Math.min(100, Math.max(0, (window.scrollY / alturaRolavel) * 100));
+  barraProgresso.style.width = `${percentual}%`;
+}
+
+// { passive: true } melhora a fluidez da rolagem no celular
+window.addEventListener('scroll', atualizarProgressoLeitura, { passive: true });
+atualizarProgressoLeitura();
+
+function marcarSecaoAtiva(idSecao) {
+  itensRegua.forEach((item) => {
+    item.classList.toggle('ativo', item.dataset.target === idSecao);
+  });
+
+  linksMenu.forEach((link) => {
+    link.classList.toggle('ativo', link.getAttribute('href') === `#${idSecao}`);
+  });
+}
+
+// Observa qual seção está atravessando a faixa central da tela
+const observadorMenu = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        marcarSecaoAtiva(entrada.target.id);
+      }
+    });
+  },
+  { rootMargin: '-35% 0px -45% 0px' }
+);
+
+secoes.forEach((secao) => observadorMenu.observe(secao));
