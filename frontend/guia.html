@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por que ter um site? | Guia Mr.Locust Software Solutions</title>
+    <meta name="description"
+        content="Entenda na prática por que depender só de redes sociais coloca seu negócio em risco. Faça o Teste de Independência Digital e a Calculadora de Retorno da Mr.Locust.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mrlocust.vercel.app/guia.html">
+    <link rel="icon" type="image/png" href="assets/mr_locust_3d_head.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a href="index.html#inicio" class="brand">
+            <img src="assets/mr_locust_3d_head.png" alt="Mascote Mr.Locust" class="brand-logo">
+            <span>Mr.Locust <small>// Central de Inteligência</small></span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação"
+            aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav">
+            <a href="index.html">← Voltar ao Início</a>
+            <a href="#busca">Google</a>
+            <a href="#indice">Teste 0–100%</a>
+            <a href="#calculadora">Calculadora</a>
+            <a href="index.html#contato" class="btn-nav">Iniciar Projeto</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Abertura do Guia -->
+        <section class="guia-hero">
+            <p class="eyebrow">// DOSSIÊ TÉCNICO PARA EMPRESÁRIOS E PROFISSIONAIS</p>
+            <h1>
+                Por que o seu negócio precisa de um
+                <span class="destaque-texto">espaço próprio na internet?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Um guia direto ao ponto — sem enrolação técnica — para você entender como clientes
+                realmente pesquisam, quanto dinheiro fica na mesa sem um site e qual é o seu nível
+                atual de independência digital.
+            </p>
+            <div class="hero-actions">
+                <a href="#indice" class="btn-primary">Fazer teste de independência (0–100%)</a>
+                <a href="#busca" class="btn-secondary">Ver como o Google funciona</a>
+            </div>
+        </section>
+
+        <!-- Capítulo 01: Por Dentro da Busca no Google -->
+        <section id="busca">
+            <p class="eyebrow">// CAPÍTULO 01 — JORNADA REAL DO CLIENTE</p>
+            <h2>O que acontece quando um cliente precisa de você hoje</h2>
+            <p>Quem está com pressa para comprar ou contratar não rola o feed do Instagram — abre o Google e pesquisa na
+                hora.</p>
+
+            <div class="terminal-window google-sim">
+                <div class="google-search-bar">
+                    <span class="search-icon">🔍</span>
+                    <span>melhor [seu serviço / loja] perto de mim</span>
+                </div>
+
+                <div class="google-results">
+                    <article class="g-result g-result-good">
+                        <div class="g-url">
+                            <span>🔒 https://suaempresa.com.br</span>
+                            <span class="g-badge-ok">HTTPS • 0.6s no 4G</span>
+                        </div>
+                        <h3>Sua Empresa — Especialista na sua Região | Orçamento Rápido</h3>
+                        <p>
+                            Serviços claros, localização no mapa, provas de confiança e contato em 1 clique.
+                            O cliente decide confiar em menos de 5 segundos — mesmo às 23h de domingo.
+                        </p>
+                    </article>
+
+                    <article class="g-result g-result-bad">
+                        <div class="g-url">
+                            <span>⚠ Concorrente que só tem rede social</span>
+                            <span class="g-badge-warn">INVISÍVEL NA BUSCA</span>
+                        </div>
+                        <h3>Não aparece para quem pesquisa diretamente no Google</h3>
+                        <p>
+                            Só é encontrado por quem já sabe o @ exato do perfil ou quando paga anúncios
+                            todos os meses para o algoritmo voltar a entregar os posts.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="guia-grid-3">
+                <div class="guia-card">
+                    <span>01 // REGRA DOS 5 SEGUNDOS</span>
+                    <h4>Confiança instantânea</h4>
+                    <p>Antes de mandar mensagem, o cliente avalia visual, clareza e o cadeado HTTPS. Um site amador ou
+                        inexistente faz ele voltar para o concorrente.</p>
+                </div>
+                <div class="guia-card">
+                    <span>02 // ATIVO PRÓPRIO</span>
+                    <h4>Anúncio acaba; site fica</h4>
+                    <p>Tráfego pago para de trazer clientes no segundo em que o saldo zera. Um site bem estruturado no
+                        Google continua trabalhando para você 24h por dia.</p>
+                </div>
+                <div class="guia-card">
+                    <span>03 // TICKET MAIS ALTO</span>
+                    <h4>Autoridade justifica preço</h4>
+                    <p>Negócios com domínio e site próprios são percebidos como mais estruturados — permitindo cobrar
+                        melhor sem competir apenas pelo menor preço.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 02: Os 5 Riscos + Teste Interativo de Independência Digital -->
+        <section id="indice">
+            <p class="eyebrow">// CAPÍTULO 02 — DIAGNÓSTICO DE RISCO</p>
+            <h2>Os 5 riscos de depender só de redes sociais</h2>
+            <p>Responda às 5 perguntas reais abaixo para medir seu <strong>Índice de Independência Digital</strong>:</p>
+
+            <div class="terminal-window" id="teste-independencia">
+                <div class="checklist-list" id="checklist-container">
+                    <!-- Gerado dinamicamente pelo guia.js -->
+                </div>
+
+                <div class="score-panel">
+                    <div class="score-header">
+                        <span class="score-label">// ÍNDICE DE INDEPENDÊNCIA DIGITAL</span>
+                        <strong id="score-valor" class="score-valor">0%</strong>
+                    </div>
+                    <div class="score-bar-track">
+                        <div id="score-bar-fill" class="score-bar-fill"></div>
+                    </div>
+                    <p id="score-diagnostico" class="score-diagnostico"></p>
+                    <a href="index.html#contato" class="btn-primary">Blindar meu negócio com a Mr.Locust</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 03: Calculadora do Custo Invisível (2 Sliders) -->
+        <section id="calculadora">
+            <p class="eyebrow">// CAPÍTULO 03 — SIMULADOR FINANCEIRO</p>
+            <h2>Quanto dinheiro fica na mesa sem um site?</h2>
+            <p>Arraste os controles abaixo usando números conservadores da realidade do seu negócio:</p>
+
+            <div class="terminal-window" id="calc-window">
+                <div class="calc-grid">
+                    <div class="calc-controls">
+                        <div class="slider-group">
+                            <div class="slider-top">
+                                <label for="slider-ticket">Valor médio do seu serviço / venda</label>
+                                <strong id="ticket-valor">R$ 250</strong>
+                            </div>
+                            <input type="range" id="slider-ticket" min="50" max="2000" step="50" value="250">
+                            <small>Quanto um cliente normalmente gasta com você em 1 atendimento ou compra.</small>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-top">
+                                <label for="slider-clientes">Clientes perdidos por mês no Google</label>
+                                <strong id="clientes-valor">5 clientes/mês</strong>
+                            </div>
+                            <input type="range" id="slider-clientes" min="1" max="30" step="1" value="5">
+                            <small>Pessoas na sua cidade que pesquisam no Google todo mês e fecham com quem aparece
+                                primeiro.</small>
+                        </div>
+                    </div>
+
+                    <div class="calc-output">
+                        <span class="calc-tag">// ESTIMATIVA DE CUSTO INVISÍVEL</span>
+                        <div class="calc-metric">
+                            <small>Por mês sem presença no Google</small>
+                            <strong id="perda-mensal">R$ 1.250</strong>
+                        </div>
+                        <div class="calc-metric calc-metric-destaque">
+                            <small>Deixado na mesa em 12 meses</small>
+                            <strong id="perda-anual">R$ 15.000</strong>
+                        </div>
+                        <p class="calc-nota">
+                            Um site profissional é um investimento único que continua trazendo clientes o ano inteiro —
+                            enquanto não ter site cobra essa conta invisível todos os meses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 04: Anatomia de um Site que Vende -->
+        <section id="anatomia">
+            <p class="eyebrow">// CAPÍTULO 04 — ENGENHARIA REAL VS. AMADORISMO</p>
+            <h2>Por que "qualquer site barato" não traz resultado</h2>
+            <p>Muitos empresários acham que site não funciona porque já viram sites lentos e genéricos. Veja a diferença
+                por dentro:</p>
+
+            <div class="compare-grid">
+                <article class="compare-card compare-bad">
+                    <span class="compare-badge">AMADOR // TEMPLATE GENÉRICO</span>
+                    <h3>O que faz o cliente fechar a aba</h3>
+                    <ul>
+                        <li>Demora 5 a 8 segundos para abrir no 4G do celular (o cliente desiste antes de carregar).
+                        </li>
+                        <li>Visual genérico igual a dezenas de outros sites prontos ou feitos no automático.</li>
+                        <li>Sem SEO técnico (robots.txt, sitemap.xml, tags semânticas) — o Google ignora.</li>
+                        <li>Formulários sem proteção que enchem de spam ou simplesmente não entregam a mensagem.</li>
+                    </ul>
+                </article>
+
+                <article class="compare-card compare-good">
+                    <span class="compare-badge">ENGENHARIA // MR.LOCUST</span>
+                    <h3>Como construímos um site que vende</h3>
+                    <ul>
+                        <li>Código limpo em CDN global: carrega em menos de 1 segundo em qualquer celular.</li>
+                        <li>Design autoral planejado para guiar o visitante até o diagnóstico e o pedido de orçamento.
+                        </li>
+                        <li>SEO estruturado e pronto para o Google Search Console + cartão bonito no WhatsApp.</li>
+                        <li>Back-end seguro (HTTPS, CSP, anti-spam, banco SQL) com notificação em tempo real e e-mail de
+                            confirmação.</li>
+                    </ul>
+                </article>
+            </div>
+            <!-- Seção 2: Pilares Técnicos -->
+            <section id="pilares">
+                <h2>Por que um site profissional muda o jogo</h2>
+                <ul>
+                    <li><strong>Propriedade total:</strong> seu endereço, suas regras, sem depender de algoritmo.</li>
+                    <li><strong>Encontrado no Google:</strong> clientes pesquisam pelo seu serviço todos os dias.</li>
+                    <li><strong>Segurança real:</strong> conexão criptografada (HTTPS) e proteção de dados.</li>
+                    <li><strong>Desempenho:</strong> carregamento rápido no celular e no computador.</li>
+                </ul>
+            </section>
+
+            <div class="guia-cta-final">
+                <h3>Pronto para transformar seu negócio em uma referência online?</h3>
+                <p>Volte para a página inicial, escolha seu segmento e envie seu pedido de proposta técnica.</p>
+                <div class="hero-actions">
+                    <a href="index.html#contato" class="btn-primary">Solicitar minha proposta técnica</a>
+                    <a href="index.html#diagnostico" class="btn-secondary">Ver diagnóstico do meu ramo</a>
+                </div>
+            </div>
+        </section>
+        < </main>
+
+            <footer>
+                <p>&copy; 2026 Mr.Locust - Software Solutions. Todos os direitos reservados.</p>
+            </footer>
+
+            <script src="guia.js"></script>
+</body>
+
+</html>
